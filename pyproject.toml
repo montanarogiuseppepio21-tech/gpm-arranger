@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpm-arranger"
+version = "0.1.0"
+description = "Reference track analysis, arrangement planning and mix checks for house / tech house. CLI and MCP server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["music-production", "audio-analysis", "arrangement", "ableton", "mcp", "tech-house"]
+dependencies = [
+  "numpy",
+  "scipy",
+  "librosa>=0.10",
+  "soundfile>=0.12",
+  "pyloudnorm",
+  "mcp>=1.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Repository = "https://github.com/montanarogiuseppepio21-tech/gpm-arranger"
+Issues = "https://github.com/montanarogiuseppepio21-tech/gpm-arranger/issues"
+
+[project.scripts]
+gpm-arranger = "gpm_arranger.__main__:cli"
+
+[tool.setuptools]
+packages = ["gpm_arranger"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

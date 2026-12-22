@@ -1,0 +1,16 @@
+name: Wrong analysis
+description: BPM, key or structure is wrong for a track
+labels: [analysis]
+body:
+  - type: input
+    id: track
+    attributes: {label: Track, description: "Artist, title and version. Please do not upload the audio."}
+    validations: {required: true}
+  - type: textarea
+    id: output
+    attributes: {label: Output of `gpm-arranger analyze`, render: text}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: What it should be, description: "For example: the break starts at bar 65, not 57."}
+    validations: {required: true}
